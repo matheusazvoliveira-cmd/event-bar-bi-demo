@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI dashboard for an event bar · fictional-data demo</title>
+<meta name="description" content="Interactive BI dashboard demo built on 100% fictional data: KPIs, seasonality, RFM + K-Means customer segments and a monthly forecast.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><path fill="#fff" d="M32 2l4.6 21.4L58 18l-16.6 14L58 46l-21.4-5.4L32 62l-4.6-21.4L6 46l16.6-14L6 18l21.4 5.4z"/></svg>
+    <div><h1>BI dashboard for an event bar</h1><p>Python + JavaScript · customer segmentation with RFM + K-Means</p></div>
+  </div>
+  <span class="badge">FICTIONAL DATA</span>
+</header>
+
+<main>
+  <section class="filters" aria-label="Filters">
+    <div class="fgroup"><span class="flabel">Event year</span><div class="chips" id="f-years"></div></div>
+    <div class="fgroup"><span class="flabel">Event type</span><div class="chips" id="f-types"></div></div>
+    <div class="fgroup"><span class="flabel">City</span><div class="chips" id="f-cities"></div></div>
+    <div class="fgroup"><span class="flabel">Customer segment</span><div class="chips" id="f-segments"></div></div>
+    <button id="clear" class="link" type="button">Clear filters</button>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Key indicators"></section>
+
+  <section class="grid">
+    <article class="card"><div class="ch"><h2>Events per month</h2>
+      <label class="toggle"><input type="checkbox" id="fc-toggle"> Show forecast</label></div>
+      <div id="c-months" class="chart"></div><p class="note" id="fc-note"></p></article>
+    <article class="card"><div class="ch"><h2>Revenue by event type</h2></div><div id="c-types" class="chart"></div></article>
+    <article class="card"><div class="ch"><h2>Revenue by city</h2></div><div id="c-cities" class="chart"></div></article>
+    <article class="card"><div class="ch"><h2>Revenue by customer segment</h2></div><div id="c-segments" class="chart"></div></article>
+  </section>
+
+  <details class="table"><summary>View the numbers as a table</summary><div id="table"></div></details>
+  <p class="hint">Click a bar, city or segment to filter by it; click again to remove it. Hover for details.</p>
+</main>
+<footer class="foot">Demo built on 100% made-up data. No client, event or amount is real.
+  Segments: K-Means (k=4) on log-scaled recency, frequency and monetary value. Events after the “as of” date are future bookings.</footer>
+<div id="tip" class="tip" role="status" hidden></div>
+
+<script src="data/demo_data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
